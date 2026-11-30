@@ -75,12 +75,16 @@ The API image also runs `node dist/cli/migrate.js` (before every deploy) and `no
 | #   | Step                                                                                                                                    | Status |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | 1   | Base seed: the 8 assessment positions + 46 core techniques (DE/EN, prerequisites, categories), reviewed by the owner; demo seed removed | done   |
-| 2   | `packages/mail`: provider interface, SMTP (Mailpit) + Brevo, German templates (verify email, reset password)                            |        |
-| 3   | Better Auth in the API: auth tables + roles, email/password with verification and reset, Google (enabled once env is set), rate limits  |        |
-| 4   | Web auth pages: `/registrieren`, `/anmelden`, `/passwort-vergessen`, `/passwort-zuruecksetzen`, session in the header                   |        |
-| 5   | Admin protection: admin-only API guard, admin login, CLI to grant the first admin role                                                  |        |
-| 6   | Assessment backend: tables + migration, step schemas in contracts, `GET/PUT/POST /assessments/current…`, tests                          |        |
-| 7   | Assessment UI in web: 7 steps, guest draft in `localStorage`, sync after sign-in, summary                                               |        |
+| 2   | Assessment contracts: step schemas, answer options, belt → level helper; public `GET /assessment/options` (positions, techniques)       | done   |
+| 3   | Assessment UI in web (guest mode): 7 steps, draft in `localStorage`, summary; "Lernweg erstellen" wired up in step 8                    |        |
+| 4   | `packages/mail`: provider interface, SMTP (Mailpit) + Brevo, German templates (verify email, reset password)                            |        |
+| 5   | Better Auth in the API: auth tables + roles, email/password with verification and reset, Google (enabled once env is set), rate limits  |        |
+| 6   | Web auth pages: `/registrieren`, `/anmelden`, `/passwort-vergessen`, `/passwort-zuruecksetzen`, session in the header                   |        |
+| 7   | Admin protection: admin-only API guard, admin login, CLI to grant the first admin role                                                  |        |
+| 8   | Assessment persistence: tables + migration, `GET/PUT/POST /assessments/current…`, guest draft moves into the account after sign-in      |        |
+
+Order changed on 2026-11-30: the guest assessment comes first (no accounts or mail needed), so
+the main user flow can be tried on a phone early; mail and auth follow.
 
 Needed from the owner: Google OAuth client ID/secret (Google Cloud Console, free) before Google
 sign-in is switched on; a Brevo account before the first production deploy.

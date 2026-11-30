@@ -1,5 +1,7 @@
 import "reflect-metadata";
 import {
+  ASSESSMENT_POSITIONS,
+  AssessmentOptionsResponseSchema,
   CategoriesResponseSchema,
   ErrorResponseSchema,
   HealthResponseSchema,
@@ -72,6 +74,38 @@ describe("GET /categories", () => {
       .set("Origin", loadEnv().WEB_URL)
       .expect(200);
     expect(res.headers["access-control-allow-origin"]).toBe(loadEnv().WEB_URL);
+  });
+});
+
+describe("GET /assessment/options", () => {
+  it("returns the 8 rated positions in order and the seeded techniques", async () => {
+    const res = await request(server()).get("/assessment/options").expect(200);
+    const body = AssessmentOptionsResponseSchema.parse(res.body);
+
+    expect(body.positions.map((p) => p.slug)).toEqual(ASSESSMENT_POSITIONS.map((p) => p.slug));
+    expect(body.positions[0]).toEqual({
+      slug: "standing",
+      nameDe: "Stand",
+      perspectives: ["neutral"],
+    });
+
+    expect(body.techniques.length).toBeGreaterThanOrEqual(46);
+    expect(body.techniques.filter((t) => t.isSubmission).length).toBeGreaterThanOrEqual(13);
+    expect(body.techniques.find((t) => t.slug === "inside-heel-hook")).toMatchObject({
+      position: "open-guard",
+      positionNameDe: "Open Guard",
+      level: "advanced",
+      giMode: "nogi",
+      isSubmission: true,
+    });
+  });
+
+  it("orders techniques by position, then level (beginner first)", async () => {
+    const res = await request(server()).get("/assessment/options").expect(200);
+    const { techniques } = AssessmentOptionsResponseSchema.parse(res.body);
+    const openGuard = techniques.filter((t) => t.position === "open-guard").map((t) => t.level);
+    const rank = { beginner: 0, intermediate: 1, advanced: 2 } as const;
+    expect(openGuard).toEqual([...openGuard].sort((a, b) => rank[a] - rank[b]));
   });
 });
 

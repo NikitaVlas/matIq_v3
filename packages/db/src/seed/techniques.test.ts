@@ -1,3 +1,4 @@
+import { ASSESSMENT_POSITIONS } from "@matiq/contracts";
 import { describe, expect, it } from "vitest";
 import { CATEGORY_SEED } from "./data/categories.ts";
 import { POSITION_SEED, type PositionSeed } from "./data/positions.ts";
@@ -22,6 +23,10 @@ describe("technique seed data", () => {
       "back-control",
       "turtle",
     ]);
+  });
+
+  it("seeds exactly the positions the assessment rates (contracts), in the same order", () => {
+    expect(POSITION_SEED.map((p) => p.slug)).toEqual(ASSESSMENT_POSITIONS.map((p) => p.slug));
   });
 
   it("contains the 46 reviewed techniques", () => {
