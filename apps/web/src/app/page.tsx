@@ -7,10 +7,17 @@ export default function HomePage() {
       <section className="flex flex-col gap-4">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{de.brand.slogan}</h1>
         <p className="max-w-2xl text-lg text-neutral-700 dark:text-neutral-300">{de.home.intro}</p>
-        <div>
+        <div className="flex flex-wrap gap-3">
+          {/* /fragebogen resumes a saved draft automatically. */}
+          <Link
+            href="/fragebogen"
+            className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+          >
+            {de.home.ctaAssessment}
+          </Link>
           <Link
             href="/kategorien"
-            className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+            className="inline-flex min-h-11 items-center rounded-lg border border-neutral-300 px-5 font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
           >
             {de.home.ctaCategories}
           </Link>

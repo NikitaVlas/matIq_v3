@@ -76,7 +76,7 @@ The API image also runs `node dist/cli/migrate.js` (before every deploy) and `no
 | --- | --------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | 1   | Base seed: the 8 assessment positions + 46 core techniques (DE/EN, prerequisites, categories), reviewed by the owner; demo seed removed | done   |
 | 2   | Assessment contracts: step schemas, answer options, belt → level helper; public `GET /assessment/options` (positions, techniques)       | done   |
-| 3   | Assessment UI in web (guest mode): 7 steps, draft in `localStorage`, summary; "Lernweg erstellen" wired up in step 8                    |        |
+| 3   | Assessment UI in web (guest mode): 7 steps, draft in `localStorage`, summary; "Lernweg erstellen" wired up in step 8                    | done   |
 | 4   | `packages/mail`: provider interface, SMTP (Mailpit) + Brevo, German templates (verify email, reset password)                            |        |
 | 5   | Better Auth in the API: auth tables + roles, email/password with verification and reset, Google (enabled once env is set), rate limits  |        |
 | 6   | Web auth pages: `/registrieren`, `/anmelden`, `/passwort-vergessen`, `/passwort-zuruecksetzen`, session in the header                   |        |

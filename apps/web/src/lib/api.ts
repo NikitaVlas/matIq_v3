@@ -1,5 +1,7 @@
 // Server-side API client. Every response is validated against @matiq/contracts.
 import {
+  type AssessmentOptionsResponse,
+  AssessmentOptionsResponseSchema,
   type CategoriesResponse,
   CategoriesResponseSchema,
   type ErrorCode,
@@ -36,4 +38,9 @@ async function apiGet(path: string, revalidateSeconds: number): Promise<unknown>
 
 export async function getCategories(): Promise<CategoriesResponse> {
   return CategoriesResponseSchema.parse(await apiGet("/categories", 60));
+}
+
+/** Answer options for the assessment; changes only when techniques are edited in the admin. */
+export async function getAssessmentOptions(): Promise<AssessmentOptionsResponse> {
+  return AssessmentOptionsResponseSchema.parse(await apiGet("/assessment/options", 300));
 }

@@ -12,6 +12,14 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1 text-sm font-medium">
             <li>
               <Link
+                href="/fragebogen"
+                className="rounded-md px-3 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+              >
+                {de.nav.assessment}
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/kategorien"
                 className="rounded-md px-3 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-900"
               >
